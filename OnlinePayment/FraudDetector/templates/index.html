@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Online Payment Fraud Detection</title>
+    </head>
+    <body>
+        <style>
+
+            body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: navy; text-align: center;}
+            .card { background: white; padding: 20px; border-radius: 8px;  }
+
+            h1 {
+                color:white;
+            }
+
+            form {
+                display:inline-block;
+                text-align: left;
+            }
+
+            label {
+                display: block;
+           
+                margin-top: 10px;
+                font-weight: bold;
+                color:black;
+            }
+
+            input,
+            select {
+                width: 250px;
+                padding: 8px;
+                margin-top: 5px;
+                margin-bottom: 10px;
+            }
+
+            button {
+                width: 100%;
+                padding: 10px;
+                background-color: blue;
+                color: white;
+                border: none;
+                
+            }
+
+            button:hover {
+                background-color: darkblue;
+            }
+
+            
+            h2 {
+                color:navy;
+
+            }
+
+            
+            .result{
+                margin-top: 10px;
+                padding:10px;
+                background:ivory ;
+                border-radius: 4px;
+               
+
+            }
+        
+    
+
+       
+    </style>
+        <h1>Detecting Fraud in Online Transactions</h1>
+        <div class="card">
+            <form method="POST">
+                {% csrf_token %}
+                
+                <label>Transaction Type</label>
+                <select name="type">
+                    <option value="1">CASH_OUT</option>
+                    <option value="2">PAYMENT</option>
+                    <option value="3">CASH_IN</option>
+                    <option value="4">TRANSFER</option>
+                    <option value="5">DEBIT</option>
+                </select>
+                <label>Amount</label>
+                <input type="number" name="amount" step="any" required>
+                <br><br>
+                <label>oldbalanceOrg</label>
+                <input type="number" name="oldbalanceOrg" step="any" required>
+                <br><br>
+                <label>newbalanceOrig</label>
+                <input type="number" name="newbalanceOrig" step="any" required>
+                <br><br>
+                <button type="submit">Predict</button>
+            </form>
+        </div>
+        {% if Prediction %}
+        <div class="result">
+            <h2>{{Prediction}}</h2>
+        </div>
+       
+        {% endif %}
+
+    </body>
+    
+</html>
